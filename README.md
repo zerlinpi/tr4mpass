@@ -5,9 +5,9 @@
 </p>
 
 # New improved version will be released soon
-Free, open-source tool that removes iCloud activation lock from iPhones and iPads. Runs locally on your computer -- no servers, no payments, no accounts needed. Just plug in your device and run.
+This repository contains source code for historical iOS security research. Its device and OS compatibility claims have not been independently verified. A redistribution or open-source license has not been established in this fork; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Supports iOS 12 through 26.1 | iPhone 5s through iPhone 15 Pro**
+**Compatibility notice:** A12 devices have been reported not to work. Other device and OS combinations listed below are not independently verified. Detection alone is not evidence of functional support. See [compatibility and research scope](docs/compatibility.md) and [responsible disclosure](SECURITY.md).
 
 ***For developers and security researchers: read [`26.3-vulnerability.md`](26.3-vulnerability.md) for potential vulnerabilities that could enable bypass on iOS 26.3 and later.***
 
@@ -58,7 +58,9 @@ The script will walk you through this, but here's the short version:
 
 ---
 
-## Supported Devices
+## Historical Device Listings (Not a Verified Support Matrix)
+
+The original device and method listings describe upstream claims, not test results. Cellular service, device functionality, and OS-version support are not guaranteed. A12-family device support remains unverified; do not interpret a listed device as a supported device.
 
 ### iPhone
 
@@ -71,8 +73,8 @@ The script will walk you through this, but here's the short version:
 | iPhone 7 / 7 Plus | A10 | Path A (checkm8) | Yes |
 | iPhone 8 / 8 Plus | A11 | Path A (checkm8) | Yes |
 | iPhone X | A11 | Path A (checkm8) | Yes |
-| iPhone XR | A12 | Path B (session) | Yes |
-| iPhone XS / XS Max | A12 | Path B (session) | Yes |
+| iPhone XR | A12 | Unverified | Unverified |
+| iPhone XS / XS Max | A12 | Unverified | Unverified |
 | iPhone 11 / Pro / Pro Max | A13 | Path B (session) | Yes |
 | iPhone SE (2nd gen) | A13 | Path B (session) | Yes |
 | iPhone 12 / Mini / Pro / Pro Max | A14 | Path B (session) | Yes |
@@ -93,7 +95,7 @@ The script will walk you through this, but here's the short version:
 | iPad Pro (1st gen) | A9X | Path A (checkm8) |
 | iPad (5th-7th gen) | A9-A10 | Path A (checkm8) |
 | iPad Pro (2nd gen) | A10X | Path A (checkm8) |
-| iPad Pro (3rd/4th gen) | A12/A12Z | Path B (session) |
+| iPad Pro (3rd/4th gen) | A12 family | Unverified |
 | iPad Air (4th/5th gen) | A14/M1 | Path B (session) |
 | iPad Pro (5th/6th gen) | M1/M2 | Path B (session) |
 
@@ -245,7 +247,7 @@ The codebase is written in C99 (21 source files, 20 headers). Every file is unde
 
 ## iOS 26.3+ (Research in Progress)
 
-Current bypass methods work up to iOS 26.1. For iOS 26.2 and later, Apple hardened several security layers that break existing approaches.
+Historical upstream claims include iOS 26.1. This fork does not have independent evidence establishing support across those versions. Later versions must not be presumed compatible.
 
 We have identified a potential bypass vector through **VU#346053** -- an unpatched vulnerability in Apple's activation server that accepts unsigned XML payloads. This could enable bypass via a captive portal during device setup, without needing any exploit or jailbreak.
 
